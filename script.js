@@ -1,6 +1,6 @@
 /* ===== CONFIG — edit these ===== */
 const C={
-  date:'2026-12-21T14:00:00+08:00' // Dec 21, 2026 · 2:00 PM guest arrival (Philippines time)
+  date:(window.WEDDING&&window.WEDDING.date)||'2026-12-21T14:00:00+08:00' // Dec 21, 2026 · 2:00 PM guest arrival (Philippines time)
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -16,12 +16,37 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,
 const code=(Q.get('g')||ls.get('sa_code')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 if(code)ls.set('sa_code',code);
 $$('.rsvp-link').forEach(a=>a.href='rsvp.html'+(code?'?g='+code:''));
+
+/* Online guests: every time in the invitation (written in Philippine Time) is shown in their own time zone */
+const DAY=C.date.slice(0,10);
+function localize(tz,country){
+  try{
+    $$('[data-t]').forEach(e=>{
+      if(!e.dataset.o)e.dataset.o=e.textContent;
+      if(!tz){e.textContent=e.dataset.o;e.removeAttribute('title');return}
+      const d=new Date(DAY+'T'+e.dataset.t+':00+08:00'),md={month:'short',day:'numeric'};
+      let s=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz,timeZoneName:'short'});
+      const ld=d.toLocaleDateString('en-US',{...md,timeZone:tz});
+      if(ld!==d.toLocaleDateString('en-US',{...md,timeZone:'Asia/Manila'}))s+=' ('+ld+')';
+      e.textContent=s;e.title='Philippine Time: '+e.dataset.o;
+    });
+    const n=$('#tznote');n.hidden=!tz;if(tz)n.textContent='All times are shown in your local time'+(country?' · '+country:'')+'.';
+  }catch(err){if(tz)localize(null)}
+}
 function paint(g){
   if(!g||!g.name)return;
   const f=$('#for');f.textContent='For '+g.name;f.hidden=false;
+  const on=g.online===true;
+  $('#vintro').hidden=!on;
+  $('#rsvp .btn').textContent=on?'RSVP to Join Online':'Answer Now';
+  $$('.rsvp-link').forEach(a=>a.href=(on?'virtual.html':'rsvp.html')+'?g='+code);
+  localize(on&&g.timezone?g.timezone:null,g.country);
   const r=g.rsvp;$('#rsvp').hidden=!!r;$('#thanks').hidden=!r;
-  if(r){$('#tt').textContent=r.attending?`Thank you, ${g.name}!`:`We'll miss you, ${g.name}.`;
-    $('#tb').textContent=r.attending?'We are so excited to share our special day with you.':'Thank you for letting us know. You will be in our hearts on our special day.'}
+  if(r){
+    $('#tt').textContent=r.attending?`Thank you, ${g.name}!`:on?`Thank you, ${g.name}.`:`We'll miss you, ${g.name}.`;
+    $('#tb').textContent=on?(r.attending?'We’re excited to celebrate with you online. Livestream details will be sent closer to our wedding day.':'Thank you for letting us know. We’ll miss having you with us, but we’re grateful for your love and support.')
+      :(r.attending?'We are so excited to share our special day with you.':'Thank you for letting us know. You will be in our hearts on our special day.');
+  }
 }
 try{const c=JSON.parse(ls.get('sa_guest')||'null');if(c&&c.code===code)paint(c)}catch{}
 if(code)fetch('/api/guest?code='+code).then(r=>r.ok?r.json():null).then(g=>{if(g){ls.set('sa_guest',JSON.stringify({code,...g}));paint(g)}}).catch(()=>{});
@@ -53,3 +78,4 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
 
 /* Story photos: show the whole photo; a blurred copy of it fills any spare space */
 $$('.quad .ph img').forEach(i=>{const f=i.closest('.ph'),set=()=>{if(i.naturalWidth)f.style.setProperty('--bg','url("'+(i.currentSrc||i.src)+'")')};i.complete?set():i.addEventListener('load',set)});
+

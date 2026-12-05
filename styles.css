@@ -152,3 +152,9 @@ header a,#menu a{color:inherit;text-decoration:none;font-size:.9rem;transition:o
 .quad .ph{aspect-ratio:4/5;border:0;isolation:isolate;background:#2a2e26}
 .quad .ph::after{content:"";position:absolute;inset:-12%;z-index:-1;background:var(--bg) center/cover;filter:blur(22px) brightness(.85) saturate(1.1)}
 .quad .ph img{object-fit:contain}.quad .ph:hover img{scale:1}
+
+
+
+/* online guests: intro message + local-time note */
+.vt{max-width:36rem;margin:1.2rem auto;font-size:1.05rem;line-height:1.75}
+.tznote{grid-column:1/-1;margin:0 0 .6rem;text-align:center;font:italic 500 1.15rem/1.4 'Cormorant Garamond',Georgia,serif;color:var(--moss)}
