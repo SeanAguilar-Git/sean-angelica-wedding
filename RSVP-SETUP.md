@@ -22,3 +22,4 @@ The RSVP only works on the deployed Vercel site, not when you open `index.html` 
 - No migration and no new settings are needed. Existing guests and answers keep working.
 - The wedding date comes from `site-config.js`. Change it there only.
 - Online guests also see the ceremony time (3:30 PM Philippine Time) converted to their own time zone automatically, with a drop-down to change it. The ceremony time is set in `site-config.js`.
+- Send online guests `https://YOUR-SITE.vercel.app/?v=1`. They see the full invitation, with the RSVP button changed to **RSVP Virtually**, the ceremony time in their own time zone, and their thank-you message after they answer. The Couple page has a Copy link box for it.

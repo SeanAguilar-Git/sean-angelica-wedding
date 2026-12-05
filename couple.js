@@ -60,6 +60,8 @@ $('#af').onsubmit = async e => {
   const list = $('#bulk').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)(?:\s*,\s*(\d+))?$/); return { name: m[1], seats: +m[2] || 1 }; });
   try { await api('POST', '/api/admin', { guests: list }); $('#bulk').value = ''; load(); } catch (x) { $('#aerr').textContent = x.message; }
 };
+$('#ol').value = location.origin + '/?v=1';
+$('#cl').onclick = async () => { try { await navigator.clipboard.writeText($('#ol').value); $('#cl').textContent = 'Copied!'; setTimeout(() => $('#cl').textContent = 'Copy link', 1500); } catch { $('#ol').select(); } };
 $('#rf').onclick = load;
 $('#lo').onclick = () => { sessionStorage.removeItem('sa_admin'); pw = ''; guests = []; virt = []; $('#dash').hidden = true; $('#login').hidden = false; $('#pw').value = ''; };
 if (pw) load();

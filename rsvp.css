@@ -31,3 +31,5 @@
 .rcard i{color:#b23b3b;font-style:normal}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rcard .lnk{background:none;border:0;color:var(--moss);text-decoration:underline;cursor:pointer;width:auto;font:inherit;margin-top:1rem;padding:0}
 #vok{text-align:center}
+.vlinks{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}.vlinks .lnk{margin-top:1rem}
+.linkbox{max-width:34rem}.linkbox .btn{margin-top:.2rem}
