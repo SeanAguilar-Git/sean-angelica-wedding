@@ -1,11 +1,11 @@
-// Couple-only: GET list · POST add guests · DELETE ?code=   (Authorization: Bearer ADMIN_PASSWORD)
+// Couple-only: GET list (guests + virtual) · POST add guests · DELETE ?code= or ?virtual=   (Authorization: Bearer ADMIN_PASSWORD)
 const crypto = require('crypto'), db = require('../lib/db');
 module.exports = async (req, res) => {
   if (!db.isAdmin(req)) return db.json(res, 401, { error: 'Wrong password' });
   try {
     if (req.method === 'GET') {
       const guests = (await db.all()).sort((a, b) => a.name.localeCompare(b.name));
-      return db.json(res, 200, { guests });
+      return db.json(res, 200, { guests, virtual: await db.virtual.all() });
     }
     if (req.method === 'POST') {
       const list = Array.isArray(req.body && req.body.guests) ? req.body.guests.slice(0, 200) : [];
@@ -20,6 +20,8 @@ module.exports = async (req, res) => {
       return db.json(res, 200, { added });
     }
     if (req.method === 'DELETE') {
+      const vid = String(req.query.virtual || '');
+      if (/^[a-f0-9]{16}$/.test(vid)) { await db.virtual.del(vid); return db.json(res, 200, { ok: true }); }
       const c = db.code(req.query.code);
       if (c) await db.del(c);
       return db.json(res, 200, { ok: true });

@@ -9,7 +9,7 @@
 .opt span{display:block;padding:.85rem 1rem;border:1.5px solid var(--mist);border-radius:.8rem;cursor:pointer;transition:border-color .2s,background .2s}
 .opt input:checked+span{border-color:var(--moss);background:var(--cream);color:var(--moss)}.opt input:focus-visible+span{outline:2px solid var(--sage);outline-offset:2px}
 .rcard label:not(.opt){display:grid;gap:.35rem;font-size:.9rem;margin-bottom:1rem}
-.rcard select,.rcard textarea,.rcard input[type=password]{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--mist);border-radius:.6rem;background:#fff;color:var(--ink);width:100%}
+.rcard select,.rcard textarea,.rcard input[type=password],.rcard input[type=text],.rcard input[type=email]{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--mist);border-radius:.6rem;background:#fff;color:var(--ink);width:100%}
 .rcard .btn{border:0;cursor:pointer;width:100%}.rcard .btn:disabled{opacity:.6;cursor:default}
 .err{color:#b23b3b;font-size:.88rem;margin-top:.8rem}
 .cp{max-width:60rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}.cp h1{font:400 clamp(2.8rem,9vw,4.4rem)/1 var(--s);color:var(--moss);text-align:center}
@@ -24,3 +24,10 @@
 .chip{font-size:.74rem;letter-spacing:.06em;padding:.3rem .75rem;border-radius:2rem;background:var(--parch)}.chip.yes{background:var(--sage);color:#fff}.chip.no{background:#f1dede;color:#8f2f2f}
 .acts{display:flex;gap:.4rem}.empty{text-align:center;color:#6b6a62;padding:2rem 0}
 .add textarea{min-height:7rem}.add p{font-size:.82rem;color:#6b6a62;margin:0 0 .8rem}
+
+/* virtual rsvp page */
+.vp .intro{max-width:34rem;margin:.6rem auto 0;line-height:1.75}.vp .big{margin:.8rem 0 0}
+.vnote,.vn{max-width:30rem;margin:.2rem auto 1.2rem;font:italic 500 1.1rem/1.4 'Cormorant Garamond',Georgia,serif;color:#6b6a62}
+.rcard i{color:#b23b3b;font-style:normal}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rcard .lnk{background:none;border:0;color:var(--moss);text-decoration:underline;cursor:pointer;width:auto;font:inherit;margin-top:1rem;padding:0}
+#vok{text-align:center}

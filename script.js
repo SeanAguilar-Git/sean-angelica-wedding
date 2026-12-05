@@ -1,6 +1,6 @@
 /* ===== CONFIG — edit these ===== */
 const C={
-  date:'2026-12-21T14:00:00+08:00' // Dec 21, 2026 · 2:00 PM guest arrival (Philippines time)
+  date:(window.WEDDING&&window.WEDDING.date)||'2026-12-21T14:00:00+08:00' // Dec 21, 2026 · 2:00 PM guest arrival (Philippines time)
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -50,3 +50,9 @@ $$('#menu a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('op
 
 /* PWA */
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+
+/* Story photos: show the whole photo; a blurred copy of it fills any spare space */
+$$('.quad .ph img').forEach(i=>{const f=i.closest('.ph'),set=()=>{if(i.naturalWidth)f.style.setProperty('--bg','url("'+(i.currentSrc||i.src)+'")')};i.complete?set():i.addEventListener('load',set)});
+
+/* Wedding date shown anywhere marked data-wdate comes from the config (site-config.js) */
+$$('[data-wdate]').forEach(e=>e.textContent=new Date(C.date).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Manila'}));

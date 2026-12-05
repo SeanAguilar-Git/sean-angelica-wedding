@@ -8,6 +8,7 @@ module.exports = async (req, res) => {
     if (!g) return db.json(res, 404, { error: 'We could not find your invitation.' });
     const attending = b.attending === true;
     g.rsvp = {
+      attendanceType: 'Physical',
       attending,
       count: attending ? Math.min(g.seats, Math.max(1, parseInt(b.count) || 1)) : 0,
       message: String(b.message || '').trim().slice(0, 300),
