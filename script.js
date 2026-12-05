@@ -38,6 +38,7 @@ function paint(g){
   const f=$('#for');f.textContent='For '+g.name;f.hidden=false;
   const on=g.online===true;
   $('#vintro').hidden=!on;
+  $$('[data-phys]').forEach(e=>e.hidden=on);   /* the Dec 4 reply deadline is for in-person guests only */
   $('#rsvp .btn').textContent=on?'RSVP to Join Online':'Answer Now';
   $$('.rsvp-link').forEach(a=>a.href=(on?'virtual.html':'rsvp.html')+'?g='+code);
   localize(on&&g.timezone?g.timezone:null,g.country);
