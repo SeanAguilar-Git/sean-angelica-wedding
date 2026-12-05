@@ -12,14 +12,3 @@ It uses Vercel's free Upstash Redis. Nothing to install.
 
 Keep `couple.html` private. It is not linked anywhere on the invitation, but anyone with the password can open it.
 The RSVP only works on the deployed Vercel site, not when you open `index.html` from your computer.
-
-## Virtual (livestream) RSVP
-
-- Send online guests the link `https://YOUR-SITE.vercel.app/virtual.html`. No personal link is needed.
-- The same invitation also has a "Sean & Angelica · You're Invited" section with an **RSVP to Join Online** button.
-- Answers appear on `couple.html` with the new totals and filters (Physical Guests, Virtual Guests, Declined Virtual Invitations).
-- Each email address keeps one answer. If someone submits again, their answer is updated.
-- No migration and no new settings are needed. Existing guests and answers keep working.
-- The wedding date comes from `site-config.js`. Change it there only.
-- Online guests also see the ceremony time (3:30 PM Philippine Time) converted to their own time zone automatically, with a drop-down to change it. The ceremony time is set in `site-config.js`.
-- Send online guests `https://YOUR-SITE.vercel.app/?v=1`. They see the full invitation, with the RSVP button changed to **RSVP Virtually**, the ceremony time in their own time zone, and their thank-you message after they answer. The Couple page has a Copy link box for it.
