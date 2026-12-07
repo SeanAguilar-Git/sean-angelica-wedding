@@ -37,11 +37,12 @@ function paint(g){
   if(!g||!g.name)return;
   const f=$('#for');f.textContent='For '+g.name;f.hidden=false;
   const on=g.online===true;
-  $('#vintro').hidden=!on;
+  const ph=on&&g.timezone==='Asia/Manila';   /* online guest whose country is the Philippines gets the "limited capacity" message */
+  $('#vintro').hidden=!on;$('#vintro [data-v=world]').hidden=ph;$('#vintro [data-v=ph]').hidden=!ph;
   $$('[data-phys]').forEach(e=>e.hidden=on);   /* the Dec 4 reply deadline is for in-person guests only */
   $('#rsvp .btn').textContent=on?'RSVP to Join Online':'Answer Now';
   $$('.rsvp-link').forEach(a=>a.href=(on?'virtual.html':'rsvp.html')+'?g='+code);
-  localize(on&&g.timezone?g.timezone:null,g.country);
+  localize(on&&g.timezone&&g.timezone!=='Asia/Manila'?g.timezone:null,g.country);   /* Philippine guests keep Philippine Time */
   const r=g.rsvp;$('#rsvp').hidden=!!r;$('#thanks').hidden=!r;
   if(r){
     $('#tt').textContent=r.attending?`Thank you, ${g.name}!`:on?`Thank you, ${g.name}.`:`We'll miss you, ${g.name}.`;
